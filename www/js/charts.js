@@ -28,7 +28,7 @@ const Charts = (() => {
     const labels = opts.labels || [];
     const allVals = series.flatMap(s => s.points).filter(v => v != null);
     if(!allVals.length){
-      container.innerHTML = '<div class="empty"><div class="big">📈</div>暂无数据，先添加一次考试成绩吧</div>';
+      container.innerHTML = '<div class="empty">暂无数据，先添加一次考试成绩吧</div>';
       return;
     }
     let yMax = opts.yMax || niceMax(Math.max(...allVals) * 1.12);
@@ -101,7 +101,7 @@ const Charts = (() => {
   function barBox(container, opts){
     container.innerHTML = '';
     const labels = opts.labels || [], values = opts.values || [];
-    if(!values.length){ container.innerHTML = '<div class="empty"><div class="big">📊</div>暂无数据</div>'; return; }
+    if(!values.length){ container.innerHTML = '<div class="empty">暂无数据</div>'; return; }
     const W=320,H=190,padL=30,padR=8,padT=14,padB=30;
     const yMax = niceMax(Math.max(...values)*1.15);
     const bw = (W-padL-padR)/values.length;

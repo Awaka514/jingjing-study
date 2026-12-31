@@ -7,7 +7,7 @@
 <title>鲸鲸学习 · 成绩与错题助手</title>
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header id="topbar">
@@ -19,9 +19,6 @@
   <!-- ============ 首页 ============ -->
   <section class="page active" id="page-home">
     <div class="hero">
-      <div class="hero-top">
-        <div class="hero-greet" id="home-greet">Hi，同学</div>
-      </div>
       <div class="hero-count" id="home-countdown">设置下次考试后显示倒计时</div>
       <img class="hero-whale" src="assets/fatfish.png" alt="">
       <div class="hero-chips" id="home-chips"></div>
@@ -44,7 +41,7 @@
     <div class="card" id="home-today">
       <div class="card-head">
         <div class="card-title">今日任务</div>
-        <button class="link-btn" data-nav="mistakes">全部 ›</button>
+        <button class="link-btn" data-nav="mistakes">全部</button>
       </div>
       <div class="today-body" id="home-today-body"></div>
     </div>
@@ -63,7 +60,7 @@
     </div>
 
     <div class="card" id="home-trend-card">
-      <div class="card-head"><div class="card-title">成绩走势</div><button class="link-btn" data-nav="scores">详情 ›</button></div>
+      <div class="card-head"><div class="card-title">成绩走势</div><button class="link-btn" data-nav="scores">详情</button></div>
       <div class="chart-box" id="home-chart"></div>
     </div>
 
@@ -95,7 +92,7 @@
       </div>
     </div>
     <div class="subpage" id="scores-list">
-      <button class="btn primary block" id="btn-add-exam">＋ 添加考试 / 导入成绩</button>
+      <button class="btn primary block" id="btn-add-exam">添加考试 / 导入成绩</button>
       <div id="exam-list"></div>
     </div>
   </section>
@@ -144,7 +141,7 @@
       <div id="weekly-report"></div>
     </div>
     <div class="card">
-      <div class="card-head"><div class="card-title">薄弱知识点</div><button class="link-btn" data-nav="mistakes">去练 ›</button></div>
+      <div class="card-head"><div class="card-title">薄弱知识点</div><button class="link-btn" data-nav="mistakes">去练</button></div>
       <div id="know-map"></div>
     </div>
     <div class="card">
@@ -168,7 +165,7 @@
       <img id="avatar-img" class="avatar" src="" alt="">
       <div class="avatar-side">
         <div class="avatar-name" id="avatar-name">同学</div>
-        <button class="link-btn" id="btn-avatar">换头像 ›</button>
+        <button class="link-btn" id="btn-avatar">换头像</button>
       </div>
       <input type="file" id="avatar-file" accept="image/*" hidden>
     </div>
@@ -183,7 +180,7 @@
     <div class="card">
       <div class="card-head"><div class="card-title">我的科目</div></div>
       <div id="subject-manage"></div>
-      <button class="btn ghost block" id="btn-add-subject">＋ 添加科目</button>
+      <button class="btn ghost block" id="btn-add-subject">添加科目</button>
     </div>
     <div class="card">
       <div class="card-head"><div class="card-title">数据</div></div>
@@ -213,12 +210,12 @@
 <div id="toast"></div>
 <input type="file" id="photo-input" accept="image/*" hidden>
 
-<script src="js/store.js?v=6"></script>
-<script src="js/charts.js?v=5"></script>
-<script src="js/types.js?v=5"></script>
-<script src="js/gen.js?v=5"></script>
-<script src="js/plan.js?v=5"></script>
-<script src="js/app.js?v=6"></script>
+<script src="js/store.js?v=7"></script>
+<script src="js/charts.js?v=7"></script>
+<script src="js/types.js?v=7"></script>
+<script src="js/gen.js?v=7"></script>
+<script src="js/plan.js?v=7"></script>
+<script src="js/app.js?v=7"></script>
 <script>
 if('serviceWorker' in navigator){ navigator.serviceWorker.register('./sw.js').catch(()=>{}); }
 </script>

@@ -81,9 +81,6 @@ function render(page){
 /* ================= 首页 ================= */
 function renderHome(){
   const s = S();
-  const h = new Date().getHours();
-  const greet = h<6?'夜深了':h<12?'早上好':h<18?'下午好':'晚上好';
-  $('#home-greet').textContent = `${greet}，${s.profile.name||'同学'}`;
   // 倒计时
   const d = s.profile.examDate;
   let cd;
@@ -91,7 +88,7 @@ function renderHome(){
     const days = Math.ceil((new Date(d+'T00:00') - new Date())/86400000);
     const name = s.profile.examName||'考试';
     if(days>0) cd = `<div class="cd-num">${days}<span>天</span></div><div class="cd-sub">距${esc(name)}</div>`;
-    else if(days===0) cd = `<div class="cd-num">今天</div><div class="cd-sub">${esc(name)}，加油</div>`;
+    else if(days===0) cd = `<div class="cd-num">今天</div><div class="cd-sub">${esc(name)}</div>`;
     else cd = `<div class="cd-num">已结束</div><div class="cd-sub">${esc(name)}</div>`;
   } else {
     cd = `<div class="cd-num dim">还没有考试</div><div class="cd-sub">填上日期，这里就变成倒计时</div>
@@ -142,8 +139,8 @@ function todayBody(s){
   const due = s.mistakes.filter(Gen.dueToday);
   if(!s.mistakes.length) return `<div class="today-empty"><img src="assets/fish_proud.png" alt=""><div>还没有错题<br><span>记一道，这里就会告诉你今天该看什么</span></div></div>`;
   if(!due.length) return `<div class="today-empty"><img src="assets/fatfish.png" alt=""><div>今天没有到期的错题<br><span>新订正的会按遗忘曲线排期</span></div></div>`;
-  return `<div style="font-size:14px">有 <b style="color:var(--accent)">${due.length}</b> 道错题到了复习时间点，巩固记忆效果最好。</div>
-    <button class="btn primary block" style="margin-top:10px" onclick="go('mistakes');switchSeg('mistakes','review')">开始复习 ›</button>`;
+  return `<div style="font-size:14px">有 <b style="color:var(--accent)">${due.length}</b> 道错题到了复习时间点，该复习了。</div>
+    <button class="btn primary block" style="margin-top:10px" onclick="go('mistakes');switchSeg('mistakes','review')">开始复习</button>`;
 }
 
 
@@ -441,7 +438,7 @@ function openExamModal(exam){
     <label class="field"><span>备注</span><input id="f-note" value="${esc(exam.note||'')}" placeholder="选填"></label>
     <div class="field"><span>答题卡 / 卷子照片</span>
       <div class="thumb-grid" id="f-thumbs">${tmpPhotos.map(p=>`<img data-p="${p}" src="">`).join('')}</div>
-      <button class="btn ghost sm" id="f-add-photo">＋ 拍照 / 相册添加</button>
+      <button class="btn ghost sm" id="f-add-photo">拍照 / 相册添加</button>
     </div>
     <button class="btn primary block" id="f-save">保存</button>`);
   tmpPhotos.forEach(p=>photoUrl(p).then(u=>{ const im=$(`#f-thumbs img[data-p="${p}"]`); if(im&&u)im.src=u; }));
@@ -618,7 +615,7 @@ function openMistakeModal(mistake){
     <label class="field"><span>错因 / 解析</span><textarea id="m-analysis" placeholder="为什么错？正确思路是什么？">${esc(mistake.analysis||'')}</textarea></label>
     <div class="field"><span>题目照片</span>
       <div id="m-thumb">${tmpPhoto?'<img src="" id="m-thumb-img" style="width:100%;border-radius:12px;max-height:180px;object-fit:cover">':''}</div>
-      <button class="btn ghost sm" id="m-add-photo">＋ 拍照添加题目</button>
+      <button class="btn ghost sm" id="m-add-photo">拍照添加题目</button>
     </div>
     <button class="btn primary block" id="m-save">保存并排入复习</button>`);
   if(tmpPhoto) photoUrl(tmpPhoto).then(u=>{ const im=$('#m-thumb-img'); if(im)im.src=u; });
@@ -657,7 +654,7 @@ function renderPractice(){
       <div class="rec-tag">根据你的错题推荐</div>
       <div class="rec-title">${esc(recArr[0].t.title)}</div>
       <div class="rec-sub">「${esc(recArr[0].items[0].knowledge)}」这类题你错过 ${recArr[0].items.length} 次</div>
-      <button class="btn primary sm" data-open="${recArr[0].t.id}">开始这一类 ›</button>
+      <button class="btn primary sm" data-open="${recArr[0].t.id}">开始这一类</button>
     </div>` : `<div class="rec-card">
       <div class="rec-tag">举一反三</div>
       <div class="rec-title">还没有错题可以参照</div>
@@ -833,7 +830,7 @@ function renderAnalysis(){
     <div class="gain-item">
       <div class="gain-rank ${i===0?'r':i<3?'g':''}">${i+1}</div>
       <div class="gain-body"><div class="gain-title">${esc(p.title)}</div><div class="gain-desc">${esc(p.desc)}</div></div>
-    </div>`).join('') : '<div class="empty"><div class="big">✨</div>录入几次成绩和错题后，这里会自动给出提分建议</div>';
+    </div>`).join('') : '<div class="empty">录入几次成绩和错题后，这里会自动给出提分建议</div>';
   // 常错题型
   const pick = $('#analysis-type-pick');
   const cur = pick.dataset.cur || (s.subjects.find(x=>s.mistakes.some(m=>m.subjectId===x.id))?.id || s.subjects[0]?.id);

@@ -63,11 +63,11 @@ const Plan = (() => {
         ${ms.map(m=>`<div class="plan-row"><span class="plan-dot"></span><span class="plan-txt">${esc(m.knowledge||m.question||'错题')}</span></div>`).join('')}
         ${t.tids.map(id=>{ const ty=QBank.byId(id); return ty?`<div class="plan-row type"><span class="plan-dot"></span><span class="plan-txt">练一类：${esc(ty.title)}</span></div>`:''; }).join('')}
       </div>
-      <button class="btn primary block" id="plan-start" style="margin-top:10px">开始今天的复习 ›</button>`;
+      <button class="btn primary block" id="plan-start" style="margin-top:10px">开始今天的复习</button>`;
     const b=document.getElementById('plan-start');
     if(b) b.onclick=()=>{ go('mistakes'); switchSeg('mistakes','review'); };
     const d=document.getElementById('plan-done');
-    if(d) d.onclick=()=>{ markDone(t.key, !t.done); renderHome(); toast(t.done?'已取消完成':'今天完成了，不错'); };
+    if(d) d.onclick=()=>{ markDone(t.key, !t.done); renderHome(); toast(t.done?'已取消完成':'今天完成了'); };
     return true;
   }
 
